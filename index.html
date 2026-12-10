@@ -176,6 +176,8 @@
   .next h3 { margin: 0 0 6px; color: var(--cream); font-size: 1.05rem; }
   .next p { margin: 0; font-size: 0.98rem; }
   .support-text { max-width: 40em; margin: 0; font-size: 1.1rem; }
+  .signup { margin-top: 24px; }
+  .signup-fallback { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
 
   footer {
     padding: 32px 0 48px;
@@ -196,6 +198,15 @@
     html { scroll-behavior: auto; }
   }
 </style>
+<!-- MailerLite Universal -->
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '2861437');
+</script>
+<!-- End MailerLite Universal -->
 </head>
 <body>
 
@@ -314,8 +325,11 @@
       <p>Everything in Lite, plus gamepad support, a hotbar, equipment slots and crafting.</p>
     </div>
 
-    <!-- EMAIL SIGNUP: paste the signup form code from MailerLite or Buttondown here.
-         Suggested heading: "Get an email when Haversack launches" -->
+    <!-- Email signup (MailerLite embedded form "Get an email when Haversack launches") -->
+    <div class="signup" id="signup">
+      <div class="ml-embedded" data-form="g7RpjN"></div>
+      <p class="signup-fallback">Form not showing? <a href="https://preview.mailerlite.io/forms/2861437/206500199219070370/share">Sign up here</a>.</p>
+    </div>
   </div>
 </section>
 
