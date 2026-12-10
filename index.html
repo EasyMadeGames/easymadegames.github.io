@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EasyMadeGames: Unity systems that work in minutes</title>
+<meta name="description" content="EasyMadeGames makes Unity systems with one-click setup, plain C# and instructions your AI assistant can follow. First up: Haversack Inventory Lite, a free drag-and-drop inventory for Unity 6.">
+<meta property="og:title" content="EasyMadeGames">
+<meta property="og:description" content="Unity systems that work in minutes, not days. First up: Haversack Inventory Lite.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<style>
+  :root {
+    --bg: #0a1220;
+    --panel: #111c2e;
+    --line: #1f2e47;
+    --text: #c9d3e0;
+    --muted: #8d9bb0;
+    --cream: #f5ecd7;
+    --cyan: #45e0e8;
+    --gold: #f2b632;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  img, video { max-width: 100%; display: block; }
+  a { color: var(--cyan); }
+  a:focus-visible, video:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top of the page */
+  .hero {
+    text-align: center;
+    padding: 56px 0 64px;
+    background: radial-gradient(ellipse at 50% 30%, #16294a 0%, var(--bg) 70%);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero img { width: 220px; height: 220px; margin: 0 auto 12px; }
+  .hero h1 {
+    margin: 0;
+    color: var(--cream);
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  .hero .motto {
+    margin: 10px 0 0;
+    color: var(--cyan);
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hero .lead {
+    margin: 22px auto 0;
+    max-width: 34em;
+    font-size: 1.25rem;
+    color: var(--text);
+  }
+
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 {
+    margin: 0 0 18px;
+    color: var(--cream);
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+  .label {
+    margin: 0 0 8px;
+    color: var(--cyan);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .about p { max-width: 40em; margin: 0 0 14px; font-size: 1.1rem; }
+
+  /* Haversack */
+  .product-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .product-head h2 { margin: 0; }
+  .free {
+    padding: 2px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tagline { margin: 0 0 28px; font-size: 1.2rem; color: var(--text); max-width: 36em; }
+  .frame {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+  }
+  .frame video { width: 100%; height: auto; }
+  .caption { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+  .features {
+    list-style: none;
+    margin: 40px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 16px;
+  }
+  .features li {
+    padding: 20px 22px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .features h3 { margin: 0 0 6px; color: var(--cream); font-size: 1.1rem; }
+  .features p { margin: 0; font-size: 0.98rem; }
+  code {
+    font-family: Consolas, "Cascadia Mono", Menlo, monospace;
+    font-size: 0.92em;
+    color: var(--cream);
+  }
+
+  .shots {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+    gap: 16px;
+  }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  .shots figcaption { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
+
+  .facts {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 16px;
+  }
+  .facts div {
+    padding: 20px 22px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .facts h3 { margin: 0 0 8px; color: var(--cream); font-size: 1.05rem; }
+  .facts p, .facts ul { margin: 0; font-size: 0.98rem; }
+  .facts ul { padding-left: 1.1em; }
+  .status {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: var(--gold);
+    color: #1a1405;
+    font-weight: 600;
+  }
+
+  footer {
+    padding: 32px 0 48px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .hero { padding: 36px 0 44px; }
+    .hero img { width: 170px; height: 170px; }
+    section { padding: 44px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="images/logo.png" alt="EasyMadeGames logo: a joystick with gears, and the words Make it simple, make it fun" width="400" height="400">
+    <h1>EasyMadeGames</h1>
+    <p class="motto">Make it simple, make it fun</p>
+    <p class="lead">Unity systems that work in minutes, not days.</p>
+  </div>
+</header>
+
+<main>
+
+<section class="about">
+  <div class="wrap">
+    <p class="label">About</p>
+    <h2>Built for people who are still learning</h2>
+    <p>I make Unity systems for people who are still learning, and for games made with AI tools.</p>
+    <p>Each one comes with one-click setup, plain C# you can read, and instructions your AI assistant can follow.</p>
+    <p>First up is Haversack Inventory. Farming and stealth systems are coming next.</p>
+  </div>
+</section>
+
+<section id="haversack">
+  <div class="wrap">
+    <p class="label">Unity asset</p>
+    <div class="product-head">
+      <h2>Haversack Inventory Lite</h2>
+      <span class="free">Free</span>
+    </div>
+    <p class="tagline">A drag-and-drop inventory for Unity 6 that works in ten minutes.</p>
+
+    <div class="frame">
+      <video controls muted playsinline preload="none" poster="images/haversack-demo-poster.jpg" width="1920" height="1080">
+        <source src="images/haversack-demo.mp4" type="video/mp4">
+        <img src="images/haversack-cover.jpg" alt="Haversack Inventory Lite: two inventory windows filled with items">
+      </video>
+    </div>
+    <p class="caption">One minute of the demo scene that comes with the package. The video has no sound.</p>
+
+    <ul class="features">
+      <li>
+        <h3>One-click setup</h3>
+        <p>One menu click adds the inventory, its window and auto save to your scene.</p>
+      </li>
+      <li>
+        <h3>Stacking and splitting</h3>
+        <p>Pick up, merge and swap stacks. Take half, take one, or choose an exact amount with a slider.</p>
+      </li>
+      <li>
+        <h3>Walk-into pickups</h3>
+        <p>Turn any item into a pickup with one click. Walk into it and it is in your bag.</p>
+      </li>
+      <li>
+        <h3>Save and load</h3>
+        <p><code>InventorySave.Save("slot1")</code> saves every inventory. The Auto Save component does it with no code.</p>
+      </li>
+      <li>
+        <h3>As many inventories as you like</h3>
+        <p>Backpack, stash, storage chest. Each one has its own window, and items drag between them.</p>
+      </li>
+      <li>
+        <h3>Ready for AI assistants</h3>
+        <p>Comes with CLAUDE.md and AGENTS.md, so a coding assistant can set it up from a plain request.</p>
+      </li>
+    </ul>
+
+    <div class="shots">
+      <figure>
+        <img src="images/haversack-shot-1.jpg" alt="The demo scene: a player on a field of items, with a full Backpack and Storage Chest beside it" width="1280" height="720" loading="lazy">
+        <figcaption>The demo scene, with pickups on the field.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/haversack-shot-2.jpg" alt="A split popup asking how many coins to take from a stack" width="1280" height="720" loading="lazy">
+        <figcaption>Choosing an exact amount to split off.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/haversack-shot-3.jpg" alt="A stack of coins being carried by the pointer" width="1280" height="720" loading="lazy">
+        <figcaption>Carrying a stack with the pointer.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/haversack-shot-4.jpg" alt="The Backpack and Storage Chest windows with items sorted between them" width="1280" height="720" loading="lazy">
+        <figcaption>Two inventories, organized by dragging.</figcaption>
+      </figure>
+    </div>
+
+    <div class="facts">
+      <div>
+        <h3>What you need</h3>
+        <ul>
+          <li>Unity 6000.4.10f1 or newer</li>
+          <li>The Input System package</li>
+          <li>Unity UI with TextMesh Pro</li>
+          <li>Tested with URP, mouse and keyboard</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What is in the box</h3>
+        <ul>
+          <li>A demo scene with sample items</li>
+          <li>A 10-minute Quickstart and a full Manual</li>
+          <li>95 automated tests</li>
+          <li>Plain, commented C# source</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where to get it</h3>
+        <p>Haversack Inventory Lite is free.</p>
+        <span class="status">Coming soon to the Unity Asset Store</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 EasyMadeGames</p>
+    <p>Unity is a trademark of Unity Technologies. EasyMadeGames is not affiliated with Unity Technologies.</p>
+  </div>
+</footer>
+
+</body>
+</html>
